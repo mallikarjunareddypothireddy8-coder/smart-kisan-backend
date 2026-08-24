@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: smart-kisan-crop-health
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: CORS_ORIGINS
+        value: https://agriraksha.netlify.app
+      - key: REJECT_THRESHOLD
+        value: "0.85"
+      - key: REJECT_MARGIN
+        value: "0.15"
