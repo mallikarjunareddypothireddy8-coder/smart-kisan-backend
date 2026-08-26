@@ -145,7 +145,7 @@ def predict(image: Image.Image) -> dict[str, Any]:
         {"class_name": classes[int(idx)], "display_name": class_info.get(classes[int(idx)], {}).get("display_name", classes[int(idx)]), "probability": float(value)}
         for value, idx in zip(top_values, top_indices)
     ]
-    probability = top_probability if accepted else 0.0
+    probability = top_probability  
     return {
         "name": result_name,
         "crop": result_crop,
